@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "kind": "nvdata",
+  "id": "synthetic-64-bytes",
+  "device": "NOT A PHONE",
+  "synthetic": true,
+  "input_size": 64,
+  "input_sha256": "fdeab9acf3710362bd2658cdc9a29e8f9c757fcf9811603a8c447cd1d9151108",
+  "output_sha256": "393f12a764ad40c305f1acc691ab3e76631cb05af2df8589e0f4cbe59076ca2b",
+  "patches": [
+    {
+      "offset": 4,
+      "before": "04050607",
+      "after": "47415121"
+    }
+  ]
+}

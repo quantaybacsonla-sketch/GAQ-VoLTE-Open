@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gaq-volte-open"
+version = "0.1.0"
+description = "Open Android diagnostics, offline firmware preparation and MTKClient integration"
+requires-python = ">=3.11"
+license = "GPL-3.0-only"
+authors = [{name = "GAQ contributors"}]
+dependencies = []
+
+[project.scripts]
+gaq-open = "gaq_open.gui:main"
+
+[tool.setuptools.packages.find]
+include = ["gaq_open*"]

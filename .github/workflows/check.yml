@@ -1,0 +1,33 @@
+name: Test and build Windows
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        python: ['3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+      - run: python -m compileall -q gaq_open
+  build:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: python -m pip install pyinstaller==6.22.3
+      - run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name "GAQ VoLTE Open" launcher.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GAQ-VoLTE-Open-Windows-alpha
+          path: dist/GAQ VoLTE Open.exe
